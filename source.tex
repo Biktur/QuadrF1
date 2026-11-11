@@ -17,6 +17,7 @@
 \newtheorem*{lemma}{Лемма}
 \newtheorem*{statement}{Утверждение}
 \newtheorem*{proposition}{Предложение}
+\newtheorem*{conjecture}{Гипотеза}
 \theoremstyle{definition}
 \newtheorem*{definition}{Определение}
 \theoremstyle{remark}
@@ -25,11 +26,15 @@
 \newtheorem*{example}{Пример}
 \newtheorem{problem}{Задача}
 
+\let\Im\undefined
+
 \DeclareMathOperator{\chr}{chr}
 \DeclareMathOperator{\Br}{Br}
 \DeclareMathOperator{\disc}{disc}
 \DeclareMathOperator{\cnt}{Z}
 \DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Im}{Im}
+\DeclareMathOperator{\N}{N}
 
 \newcommand{\llangle}{\langle \hspace{-.5mm} \langle}
 \newcommand{\rrangle}{\rangle \hspace{-.5mm} \rangle}
@@ -713,5 +718,27 @@ $0 \neq v \in V$, тогда найдётся $u \in V$, т. ч. $0 \neq q(u, v)
     \end{cd}
     коммутирует и точен.
 \end{theorem}
+\begin{proof}
+    То, что это комплекс, очевидно. Точнсть в левом верхнем члене была доказана ранее. Пусть теперь $s_*(q)$ гиперболична, в частности $s(q(v)) = 0$ для какого-то $v$, т. е. $q(v) = a \in F$, а значит $q \simeq \langle a \rangle \perp \tilde{q}$, далее по инлукции. Если теперь $\alpha\llangle d \rrangle = 0$, $\alpha \simeq d\alpha$, тогда $\alpha$ можно представить в виде суммы думерных с тем же свойством, т. е. достаточно понять, что если $\llangle a, d \rrangle = 0$, $\llangle a \rrangle = s_*(q)$, ну действительно $a = u^2 - d v^2$ и $\llangle a \rrangle = s_*\langle u + v\sqrt{d} \rangle$.
+\end{proof}
+
+\begin{statement}
+    $\Im s_*$ не зависит от выбора $s$.
+\end{statement}
+\begin{proof}
+    Пусть $s_1, s_2$ --- линейные отображения. Рассмотрим $L \rightarrow L^\wedge: x \mapsto s_1 \circ \cdot x$, это очевидно мономорфизм, а значит найдётся $x \in L$ такой, что $s_2(l) = s_1(xl)$, а значит $s_{1*}(xq) = s_{2*}(q)$.
+\end{proof}
+
+Пусть $L / F$ --- конечное расширение, $\lambda \in L^*$, $0 \neq s: L \rightarrow F$ --- линейное отображение, $\{e_1, \ldots, e_n\}$ --- базис $L / F$, и пусть $\lambda e_i = \sum_k b_{ki} e_k$, $B = (b_{ki})$. $s(\lambda e_i e_j) = \sum_k b_{ki} s(e_k e_j) = \sum_k b^t_{ik} s(e_k e_j)$. $\det s_*(\langle \lambda \rangle) = \det(s(\lambda e_i e_j))$, $\det s_*(\langle 1 \rangle) = \det(s(e_k e_j))$, а значит $\det s_*(\langle \lambda \rangle) = \N(\lambda) \det s_*(\langle 1 \rangle)$. Отсюда $\det s_*(q) = \N(\det q) \det s_*(\langle 1 \rangle)^m$.
+
+Пусть $L / F$ --- конечное расширение. $q$ --- анизотропная форма над $F$ $\{\lambda q \} = C_q$. $\rho(C_{q_1}, C_{q_2}) = \min_{\lambda_1, \lambda_2 \in F} \dim(\lambda_1 q_1 \perp - \lambda_2 q_2)_{an}$. Проверим, что это метрика:
+
+Симметричность и невырожденность очевидны, проверим неравенство треугольник. $\dim(\lambda_1 q_1 \perp - q_2)_{an} = \rho(C_{q_1}, C_{q_2})$, $\dim(q_2 \perp \lambda_2 q_3)_{an} = \rho(C_{q_2}, C_{q_3})$, так что $\rho(C_{q_1}, C_{q_2}) + \rho(C_{q_2}, C_{q_3}) \geq \dim(\lambda_1 q_1 \perp \lambda_2 q_3)_{an} \geq \rho(C_{q_1}, C_{q_3})$.
+
+По определению, очеивдно $\rho(C_{{q_1}_L}, C_{{q_2}_L}) \leq \rho(C_{q_1}, C_{q_2})$.
+
+\begin{conjecture}
+    Если $L / F$ --- расширение нечётной степени, то $res$ --- изометрия.
+\end{conjecture}
 
 \end{document}
