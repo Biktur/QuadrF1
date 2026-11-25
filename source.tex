@@ -177,7 +177,7 @@ $$I \xrightarrow{disc} F^* / F^{*2}$$
 \end{proposition}
 \begin{proof}
     $$0 = \{a^{-1}, 1 - a^{-1}\} = \{a^{-1}, \frac{a - 1}{a}\} = -\{a, \frac{a - 1}{a}\} = -(\{a, 1 - a\} - \{a, -a\}) = \{a, -a\}$$
-    $$0 = \{ab, -ab\} = \{a, -ab\} + \{b, -ab\} = \{a, -a\} + \{a, b\} + \{b, a\} + \{b, b\}$$
+    $$0 = \{ab, -ab\} = \{a, -ab\} + \{b, -ab\} = \{a, -a\} + \{a, b\} + \{b, a\} + \{b, -b\}$$
 \end{proof}
 
 \begin{definition}
@@ -740,5 +740,76 @@ $0 \neq v \in V$, тогда найдётся $u \in V$, т. ч. $0 \neq q(u, v)
 \begin{conjecture}
     Если $L / F$ --- расширение нечётной степени, то $res$ --- изометрия.
 \end{conjecture}
+
+
+%Написать про точную посл-ть
+
+\newpage
+
+\begin{corollary}
+    Пусть $L / F$ --- конченое расширение, $s: L \rightarrow F$, тогда:
+    \begin{enum}{\arabic*)}
+        \item $s_*(I^n(L)) \subset I^n(F)$.
+        \item $s_*: I^n(L) / I^{n + 1}(L) \rightarrow I^n(F) / I^{n + 1}(F)$ не зависит от $s$.
+    \end{enum}
+\end{corollary}
+\begin{proof}
+    Образ не зависит от выбора $s$, кроме того, расшиирение можно считать примитивным. Пусть $q \in I^n(F_p)$. Рассмотрим точную последовательность
+    \begin{cd}
+        0 \rar & I^{n + 1}(F) & \rar & I^{n + 1}(F(t)) \rar & \bigoplus_\pi I^n(F_\pi) \rar & 0
+    \end{cd}
+    Зафиксируем $\alpha \in I^{n + 1}(F(t))$ переходящий в $q$. С другой стороны имеем
+    \begin{cd}
+        0 \rar & W(F) \rar & W(F(t)) \rar & \bigoplus W(F_\pi) \oplus W(F) \rar["{s_\pi}_* \oplus id"] & W(F) \rar & 0
+    \end{cd}
+    здесь $\alpha \mapsto (q, r)$, причём $r \in I^n(F)$, тогда ${s_p}_*(q) - r = 0$ из точности.
+
+    Докажем теперь второе, пусть $s_1, s_2$ --- два линейных отображение, тогда $s_{1*}(q) = s_{2*}(lq)$, а значит $s_{1*}(q) - s_{2*}(q) = s_{2*}(\llangle l \rrangle q) = 0$.
+\end{proof}
+
+\begin{theorem}[Норменный принцип Шарлау]
+Пусть $K / F$ --- конечное, $\varphi / F$ и $\lambda \in G(\varphi_K)$, тогда $\varphi \simeq \N_{K / F}(\lambda)\varphi$.
+\end{theorem}
+\begin{proof}
+    Пусть $n = [K : F]$, $K = F(\lambda)$ и $s: K \rightarrow F$, т. ч. $s(1) = 1$, $s(\lambda^i) = 0$.
+    \begin{lemma}
+        \[
+        s_*(\langle \lambda \rangle) = \left\{
+        \begin{alignedat}{2}
+            & \langle \N \lambda \rangle, \quad &\text{если $2 \nmid n$} \\
+            & 0, \quad &\text{если $2 \mid n$}
+        \end{alignedat}
+        \right.
+        \]
+        \[
+        s_*(\langle 1 \rangle) = \left\{
+        \begin{alignedat}{2}
+            & \langle 1 \rangle, \quad &\text{если $2 \nmid n$} \\
+            & \langle 1, -\N(\lambda)\rangle, \quad &\text{если $2 \mid n$}
+        \end{alignedat}
+        \right.
+        \]
+    \end{lemma}
+    \begin{proof}
+        Пусть $n = 2e$, $1, \lambda, \ldots, \lambda^{2e - 1}$ --- базис. Пусть $V = \langle 1, \lambda, \ldots, \lambda^{e - 1}\rangle$, тогда если $x, y \in V$, $s(\lambda xy) = 0$, а значит $s_*(\langle\lambda\rangle) = eH$.
+    
+        Если теперь $n = 2e + 1$, аналогично берём $V$, получаем $s_*(\langle\lambda\rangle) \simeq eH \perp \langle c \rangle$, но тогда $c = (-1)^e \N(\lambda) \det s_*(\langle 1 \rangle) = \N(\lambda)$. Докажем для $\langle 1 \rangle$. Возьмём $W = \lambda V$, на $W$ форма обнуляется, а значит $s_(\langle 1 \rangle) = eH \perp \langle c \rangle$. Нетрудно видеть, что $\det s_*(\langle 1 \rangle) = (-1)^e$, а значит 
+    \end{proof}
+    Рассмотрим башню $K \supset F(\lambda) \supset F$. Поймём, что $\varphi_{F(\lambda)} \simeq \lambda^{[K : F(\lambda)]} \varphi_{F(\lambda)}$, если $2 \mid [K: F(\lambda)]$ это очевидно, в противном случае это следует из теоремы Шпрингера, ведь $\varphi \simeq \lambda \varphi$ равносильно тому, что $\varphi \langle 1, \lambda \rangle = 0$. Так что теперь достаточно доказать для случая $K = F(\lambda)$. Рассмотрим два случая:
+    \begin{enum}{\arabic*)}
+        \item $2 \nmid [F(\lambda) : F]$. $s_*(\varphi) = \varphi s_*(\langle 1\rangle) = \varphi$, $s_*(\lambda\varphi) = \N(\lambda)\varphi$
+        \item $2 \mid [F(\lambda) : F]$. Применяя $s_*$ получаем $\varphi \langle 1, -\N \lambda \rangle = 0$.
+    \end{enum}
+\end{proof}
+
+Будем обозначать $D(\varphi)^r$ степень по Минковскому.
+
+\begin{theorem}[Норменный принцип]
+    Пусть $K / F$ --- конечное, n = [K : F]$, $q / F$, x \in D(q_K)$, тогда $\N(x) \in D(q)^n$.
+\end{theorem}
+
+\begin{corollary}
+    $x \in K^*$ и $x$ --- сумма квадратов, тогда $\N_{K / F}(x)$ --- сумма квадратов.
+\end{corollary}
 
 \end{document}
