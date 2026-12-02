@@ -804,12 +804,49 @@ $0 \neq v \in V$, тогда найдётся $u \in V$, т. ч. $0 \neq q(u, v)
 
 Будем обозначать $D(\varphi)^r$ степень по Минковскому.
 
-\begin{theorem}[Норменный принцип]
+\begin{theorem}[Норменный принцип Кнебуша]
     Пусть $K / F$ --- конечное, n = [K : F]$, $q / F$, x \in D(q_K)$, тогда $\N(x) \in D(q)^n$.
 \end{theorem}
+\begin{proof}
+    Докажем индукцией по $n$.
+    \begin{enum}{\arabic*)}
+        \item $x \in F^*$, тогда $\N_{K / F}(x) = x^n$, если $n$ чётно, утверждение очевидно, иначе $q \perp \langle -x \rangle/K$ изотропна, а значит $q \perp \langle -x \rangle$ изотропна, т. е. $x \in D(q)$, а значит $x \in D(q)^n$.
+        \item Если $F(x) \subsetneq K$ это верно по индукции: $\N_{K / F}(x) = \N_{F(x) / F}(\N_{K / F(x)}(x)) \in \N_{F(x) / F}(D(q_{F(x)})^{[K:F(x)]}) \subset D(q)^n$. Так что пусть $K = F(x)$, т. е. $K = F[t] / p(t)$. $x \in D(q_{F(x)})$, значит $x^{-1} \in D(q_{F(x)})$, имеем $q(g_1(x), \ldots, g_d(x))x = 1$, т. е. $tq(g_1(t), \ldots, g_d(t)) = 1 + p(t)h(t)$, $\deg h < \deg p$. Пусть $c$ --- старший коэффициент $h$, тогда $c \in D(q)$, и пусть $h = c h_1 \ldots h_s$, где $h_i$ --- неприводимые унитальные. Пусть $x_i$ --- корень $h_i$, тогда $x_i \in D(q_{F(x_i)})$, а значит по индукции $(-1)^{\deg h_i}h_i(0) = \N_{F(x_i) / F}(x_i) \in D(q)^{\deg h_i}$, перемножая, получаем $(-1)^{\deg h} h(0) \in D(q)^{\deg h + 1} \subset D(q)^n$, ведь $\deg p + \deg h$ нечётно. Подставляя теперь ноль в изначальное равенство, получаем $1 = (-1)^{\deg h + 1} h(0) p(0)$, т. е. $(-1)^n p(0) \in D(q)^n$.
+    \end{enum}
+\end{proof}
 
 \begin{corollary}
     $x \in K^*$ и $x$ --- сумма квадратов, тогда $\N_{K / F}(x)$ --- сумма квадратов.
 \end{corollary}
+
+\begin{lemma}
+    $F$ --- поле, $t_1, \ldots, t_{n + 1} \in F^*$ и $\pi \simeq \llangle t_1, t_2, \ldots, t_{n + 1} \rrangle$ анизотропна, $V$ --- некоторое множество форм над $F$ таких, что $\varphi_{F(\pi)}$ анизотропна. Тогда существует $\tilde{F} / F$ такое, что
+    \begin{enum}{\arabic*)}
+        \item $\pi_{\tilde{F}}$ анизотропна.
+        \item Для любого $\varphi \in V$, $\varphi_{\tilde{F}(\pi)}$ анизотропна.
+        \item Для любого $\varphi \in V$, $\dim \varphi \leq 2^n$, $\varphi_{\tilde{F}} \subset \pi_{\tilde{F}}$.
+    \end{enum}
+\end{lemma}
+\begin{proof}
+    Пусть $L / F$  таково, что первые два условия выполнены, и пусть $\varphi \in V$, $\dim \varphi \leq 2^n$, $\varphi_L = \langle a_1, \ldots, a_i \rangle \perp \varphi'$, $\pi_L \simeq \langle a_1, a_2, \ldots, a_i \rangle \perp \pi'$. $h := \pi' \perp - \varphi'$, $L \rightsquigarrow L(h)$. Проверим, что свойства 1 и 2 сохраняются. Пусть $\pi_{L(h)}$ изотропна, тогда найдётся $c \in L^*$, т. ч. $ch \subset \pi$, т. е. $c(\pi' \perp - \varphi') \subset \pi$. Пусть $x \in D(\pi') \subset D(\pi)$, тогда $cx \in D(\pi)$, а значит $\pi' \perp -\varphi' \subset \pi$, а значит $-\varphi' \subset \langle a_1, \ldots, a_i$, т. е. $\varphi_L = \varphi' \perp -\varphi'$. Проверим второе свойство. Поймём, что $(\varphi_1)_{L(h)(\pi)}$ анизотропна, ну действительно, $h_{L(\pi)}$ изотропна, так что анизотропность сохраняется.
+\end{proof}
+\begin{corollary}
+    Пусть $F$ --- поле, тогда существует $K / F$, $t_1, \ldots, t_{n + 1} \in K^*$
+    \begin{enum}{\arabic*)}
+        \item $\pi = \llangle t_1, \ldots, t_{n + 1} \rrangle$ анизотропна
+        \item $\varphi/F$ анизотропна $\implies$ $\varphi_{K(\pi)}$ анизотропна.
+        \item $\varphi/F$ анизотропна, $\dim \varphi \leq 2^n$ $\implies$ $\varphi_K \subset \pi$. 
+    \end{enum}
+\end{corollary}    
+\begin{proof}
+    Достаточно взять $L = F(t_1, \ldots, t_{n + 1})$, $V$ --- образ множества всех анизотропных над $F$ форм. Тогда $\tilde{L}$ --- искомое.
+\end{proof}
+
+\begin{theorem}[Separation Theorem]
+Пусть $\varphi, \psi$ анизотропны и $\dim \varphi \leq 2^n < \dim \psi$. Тогда $\varphi_{F(\psi)}$ анизотропна.    
+\end{theorem}
+\begin{proof}
+    Пусть это не так, и пусть $\varphi_K \subset \pi$, тогда $\pi_{K(\psi)}$ изотропна, а значит найдётся $c \in K^*$, т. ч. $c\psi \subset \pi$, но тогда $\psi_{K(\pi)}$ изотропна, что противоречит следствию.
+\end{proof}
 
 \end{document}
